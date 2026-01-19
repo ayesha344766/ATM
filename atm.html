@@ -1,0 +1,86 @@
+You are asked to create a simple ATM machine system using JavaScript.
+
+Requirements:
+
+Create a function named atmMachine(balance, withdrawAmount) that:
+
+Takes two parameters:
+
+balance → the user’s current account balance
+
+withdrawAmount → the amount the user wants to withdraw
+
+Conditions:
+
+Your function should check the following rules:
+
+If withdrawAmount is less than or equal to 0`
+
+Return "Invalid amount"
+
+If withdrawAmount is greater than the available balance
+
+Return "Insufficient balance"
+
+If withdrawAmount is not a multiple of 100
+
+Return "Enter amount in multiples of 100"
+
+If all conditions are satisfied
+
+Return the remaining balance after withdrawal
+
+Example Inputs / Expected Output:
+atmMachine(5000, 1200);  // 3800
+atmMachine(3000, 5000);  // "Insufficient balance"
+atmMachine(4000, -500);  // "Invalid amount"
+atmMachine(6000, 1250);  // "Enter amount in multiples of 100"
+
+Bonus (Optional):
+
+Add a third parameter isPinCorrect:
+
+If isPinCorrect is false, return "Invalid PIN"
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>atmMachine</title>
+</head>
+<body>
+   <script>
+    function atmMachine (balance, withdrawAmount) {
+
+    if (withdrawAmount <= 0) {
+        return "Invalid amount";
+    }
+
+
+     if (withdrawAmount > balance) {
+        return "Insufficient balance";
+    }
+    
+    if (withdrawAmount % 100 !== 0) {
+        return "Enter amount in multiples of 100";
+    }
+
+    return balance - withdrawAmount;
+
+    }
+
+    console.log(atmMachine(1500, 1200))
+    console.log(atmMachine(5000,6000))
+    console.log(atmMachine(5000, -400))
+    console.log(atmMachine(7000, 1350))
+    console.log(atmMachine(9000, 2000))
+
+
+
+
+
+   </script> 
+</body>
+</html>
